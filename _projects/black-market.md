@@ -14,7 +14,7 @@ role_en: ""
 initials: "BM"
 tags: ["C#", "WPF", "XAML"]
 link: ""
-image: ""
+image: "/assets/projects/covers/black-market.webp"
 video: ""
 video_embed: ""
 gallery:

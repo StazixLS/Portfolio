@@ -13,7 +13,7 @@ role_fr: ""
 role_en: ""
 tags: ["C++"]
 link: ""
-image: ""
+image: "/assets/projects/covers/snake-console.webp"
 video: ""
 video_embed: ""
 gallery:

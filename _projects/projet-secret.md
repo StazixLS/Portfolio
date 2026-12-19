@@ -13,7 +13,7 @@ role_fr: "Dev IA"
 role_en: "AI dev"
 tags: ["Unreal Engine 5", "C++"]
 link: ""
-image: ""
+image: "/assets/projects/covers/projet-secret.webp"
 video: ""
 video_embed: ""
 gallery: []

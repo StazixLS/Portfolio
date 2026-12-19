@@ -13,7 +13,7 @@ role_fr: "Comptes : sauvegarde, validation, connexion et déconnexion"
 role_en: "Accounts: saving, validation, login and logout"
 tags: ["C#", "WPF", "MVVM"]
 link: ""
-image: ""
+image: "/assets/projects/covers/minecraft-launcher-wpf.webp"
 video: ""
 video_embed: ""
 gallery:
