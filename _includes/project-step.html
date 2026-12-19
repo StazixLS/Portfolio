@@ -1,0 +1,23 @@
+{% assign neighbor = include.item %}
+{% if neighbor and neighbor.url != page.url %}
+<a class="step" rel="{{ include.direction }}" href="{{ neighbor.url | relative_url }}">
+  {% if include.direction == "prev" %}<b aria-hidden="true">←</b>{% endif %}
+  {% if neighbor.image and neighbor.image != "" %}
+    <img alt="" src="{{ neighbor.image | relative_url }}" {% if neighbor.image_en %}data-src-en="{{ neighbor.image_en | relative_url }}" {% endif %}loading="lazy">
+  {% endif %}
+  <span>
+    <small>
+      {% if include.direction == "prev" %}
+        <span lang="fr">Projet précédent</span><span lang="en" hidden>Previous project</span>
+      {% else %}
+        <span lang="fr">Projet suivant</span><span lang="en" hidden>Next project</span>
+      {% endif %}
+    </small>
+    <strong>
+      <span lang="fr">{{ neighbor.title_fr }}</span>
+      <span lang="en" hidden>{{ neighbor.title_en | default: neighbor.title_fr }}</span>
+    </strong>
+  </span>
+  {% if include.direction == "next" %}<b aria-hidden="true">→</b>{% endif %}
+</a>
+{% endif %}

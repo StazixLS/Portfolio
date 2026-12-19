@@ -36,7 +36,7 @@
     {%- elsif sy == ey and sm == em -%}
       {{ sd }} – {{ ed }} {{ s_month }} {{ sy }}
     {%- elsif sy == ey -%}
-      {{ sd }} {{ s_month }} – {{ ed }} {{ e_month }} {{ sy }}
+      {{ sd }} {{ s_month }} – {{ ed }}{% if ed == 1 %}er{% endif %} {{ e_month }} {{ sy }}
     {%- else -%}
       {{ sd }} {{ s_month }} {{ sy }} – {{ ed }} {{ e_month }} {{ ey }}
     {%- endif -%}

@@ -1,0 +1,32 @@
+{% comment %}Same order as the home page, excluding locked projects.{% endcomment %}
+{% unless page.locked %}
+  {% assign projects_by_date = site.projects | sort: "start_date" | reverse %}
+  {% assign first_entry = nil %}
+  {% assign last_entry = nil %}
+  {% assign previous_entry = nil %}
+  {% assign next_entry = nil %}
+  {% for type in site.data.project_types %}
+    {% if type[0] == "lab" %}
+      {% assign entries = site.projects | where: "project_type", "lab" | sort: "lab_order" %}
+    {% else %}
+      {% assign entries = projects_by_date %}
+    {% endif %}
+    {% for entry in entries %}
+      {% if entry.project_type == type[0] and entry.locked != true %}
+        {% unless first_entry %}{% assign first_entry = entry %}{% endunless %}
+        {% if entry.url == page.url %}{% assign previous_entry = last_entry %}{% endif %}
+        {% if last_entry.url == page.url %}{% assign next_entry = entry %}{% endif %}
+        {% assign last_entry = entry %}
+      {% endif %}
+    {% endfor %}
+  {% endfor %}
+  {% assign previous_entry = previous_entry | default: last_entry %}
+  {% assign next_entry = next_entry | default: first_entry %}
+  <nav class="pages-nav" aria-label="Projets / Projects">
+    {% include project-step.html item=previous_entry direction="prev" %}
+    <a class="back-btn" href="{{ '/' | relative_url }}#projets">
+      <span lang="fr">Tous les projets</span><span lang="en" hidden>All projects</span>
+    </a>
+    {% include project-step.html item=next_entry direction="next" %}
+  </nav>
+{% endunless %}

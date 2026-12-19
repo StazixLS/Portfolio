@@ -16,6 +16,8 @@ image: "/assets/projects/Nelli The Seer/Cover.png"
 favicon: "/assets/projects/Nelli The Seer/Flavicon.png"
 video: ""
 video_embed: ""
+captions_fr: ["Correction du crash","Chargement entre niveaux","Vol plané sans gemme","Vol plané avec gemme","Options graphiques 1.0.0"]
+captions_en: ["Crash fix","Loading between levels","Gliding without a gem","Gliding with a gem","Graphics settings 1.0.0"]
 gallery:
   - "/assets/projects/Nelli The Seer/Vision Plate Crash (fix).mp4"
   - "/assets/projects/Nelli The Seer/Loading Screen (between levels).mp4"

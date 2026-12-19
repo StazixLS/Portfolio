@@ -17,6 +17,8 @@ image: "/assets/projects/covers/minecraft-launcher-wpf.webp"
 favicon: "/assets/projects/icons/minecraft-launcher-wpf.png"
 video: ""
 video_embed: ""
+captions_fr: ["Création de compte","Mot de passe incorrect","Connexion par pseudo"]
+captions_en: ["Account creation","Incorrect password","Username sign-in"]
 gallery:
   - "/assets/projects/Minecraft Launcher/Création de compte.mp4"
   - "/assets/projects/Minecraft Launcher/Mauvais mot de passe.mp4"

@@ -19,3 +19,8 @@ course:
   fr: "Projet de cours"
   en: "Course project"
   color: peach
+
+lab:
+  fr: "Lab.ai"
+  en: "Lab.ai"
+  color: iris

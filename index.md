@@ -15,12 +15,12 @@ title: Accueil
     <div class="hero-text">
       <h1 class="hero-name">Sev FORNER<span class="cursor">_</span></h1>
       <p class="hero-role">
-        <span lang="fr">&gt; Gameplay / AI / Tools Programmer</span>
+        <span lang="fr">&gt; Programmeur gameplay / IA / outils</span>
         <span lang="en" hidden>&gt; Gameplay / AI / Tools Programmer</span>
       </p>
       <p class="hero-bio">
-        <span lang="fr">Je code en C++, C# et Python, sur Unity, Unreal Engine et WPF selon les projets. J'ai travaillé sur Nelli the Seer, sorti sur Steam, et sur deux modules de formation VR pour La Poste. Ce que je préfère : le gameplay, et les outils qui simplifient le travail en équipe.</span>
-        <span lang="en" hidden>I code in C++, C# and Python, on Unity, Unreal Engine and WPF depending on the project. I worked on Nelli the Seer, released on Steam, and on two VR training modules for La Poste. What I like most: gameplay, and tools that make teamwork easier.</span>
+        <span lang="fr">Je programme en C++, C# et Python. J’ai travaillé sur la navigation à la manette de Nelli the Seer, les interactions en VR pour La Poste et les IA de Masked. Je développe aussi des outils pour les équipes avec lesquelles je travaille.</span>
+        <span lang="en" hidden>I work in C++, C# and Python. I built controller navigation for Nelli the Seer, VR interactions for La Poste and enemy AI for Masked. I also build tools for the teams I work with.</span>
       </p>
       <div class="hero-actions">
         <a href="#projets" class="btn btn-fill">
@@ -51,14 +51,21 @@ title: Accueil
   </div>
 
   <div class="grid" data-filter-grid>
-    {% comment %} Par type (ordre de _data/project_types.yml), puis du plus récent au plus ancien ; les projets verrouillés à la fin. {% endcomment %}
     {% assign sorted_projects = site.projects | sort: "start_date" | reverse %}
-    {% for type in site.data.project_types %}{% for project in sorted_projects %}{% if project.project_type == type[0] %}{% unless project.locked %}
-    {% include project-card.html project=project %}
-    {% endunless %}{% endif %}{% endfor %}{% endfor %}
-    {% for type in site.data.project_types %}{% for project in sorted_projects %}{% if project.project_type == type[0] %}{% if project.locked %}
-    {% include project-card.html project=project %}
-    {% endif %}{% endif %}{% endfor %}{% endfor %}
+    {% for type in site.data.project_types %}
+      {% unless type[0] == "lab" %}
+        {% for project in sorted_projects %}
+          {% if project.project_type == type[0] and project.locked != true %}
+            {% include project-card.html project=project %}
+          {% endif %}
+        {% endfor %}
+      {% endunless %}
+    {% endfor %}
+    {% for project in sorted_projects %}
+      {% if project.locked %}
+        {% include project-card.html project=project %}
+      {% endif %}
+    {% endfor %}
   </div>
   <p class="filter-empty" data-filter-empty hidden>
     <span lang="fr">Aucun projet ne correspond à ce filtre.</span>
@@ -69,6 +76,17 @@ title: Accueil
   </p>
 </section>
 
+<section class="pane lab" id="ia">
+  <h2 class="pane-title">
+    <span lang="fr">Développement assisté par IA</span><span lang="en" hidden>AI-assisted development</span>
+  </h2>
+  <div class="grid">
+    {% assign lab_projects = site.projects | where: "project_type", "lab" | sort: "lab_order" %}
+    {% for project in lab_projects %}
+      {% include project-card.html project=project %}
+    {% endfor %}
+  </div>
+</section>
 <section id="profile" class="pane">
   <h2 class="pane-title">
     <span lang="fr">Profil</span>
@@ -83,8 +101,8 @@ title: Accueil
           <span lang="en" hidden>who I am</span>
         </h3>
         <p class="profile-text">
-          <span lang="fr">Je m'appelle Sev. Ce qui m'a attiré vers le développement de jeux vidéo, c'est cette idée qu'une poignée de lignes de code peut devenir une expérience que quelqu'un d'autre va ressentir, manette en main. Je suis plutôt branché gameplay et outils : concevoir des systèmes qui tiennent la route, et construire ce qui permet à toute une équipe d'avancer plus vite. En dehors du code : Rocket League, Minecraft et le volley.</span>
-          <span lang="en" hidden>My name is Sev. What drew me to game development is the idea that a handful of lines of code can become an experience someone else actually feels, controller in hand. I lean toward gameplay and tools: designing systems that hold up, and building the things that let a whole team move faster. Away from code: Rocket League, Minecraft and volleyball.</span>
+          <span lang="fr">Je m'appelle Sev. Ce qui m'a attiré vers le développement de jeux vidéo, c'est cette idée qu'une poignée de lignes de code peut devenir une expérience que quelqu'un d'autre va ressentir, manette en main. J’aime autant régler le comportement d’un ennemi que programmer les mécaniques du joueur. Sur Masked, j’ai pu faire les deux. En dehors du code, je joue à Rocket League et à Minecraft, et je fais du volley.</span>
+          <span lang="en" hidden>My name is Sev. What drew me to game development is the idea that a handful of lines of code can become an experience someone else actually feels, controller in hand. I enjoy tweaking enemy behaviour as much as programming player mechanics. On Masked I got to do both. Outside of coding, I play Rocket League, Minecraft and volleyball.</span>
         </p>
       </div>
 
@@ -116,8 +134,8 @@ title: Accueil
           <span lang="en" hidden>what I'd like to do</span>
         </h3>
         <p class="profile-text">
-          <span lang="fr">Je veux travailler comme programmeur gameplay / outils dans un studio. Je cherche un stage ou un emploi, disponible dès maintenant, à Montpellier et dans les environs. Un sujet que j'ai envie de creuser : l'IA dans les outils de production.</span>
-          <span lang="en" hidden>I want to work as a gameplay/tools programmer in a studio. I'm looking for an internship or a job, available now, in or around Montpellier. One thing I want to dig into: AI in production tooling.</span>
+          <span lang="fr">Je veux travailler comme programmeur gameplay / IA / outils dans un studio. Je cherche un stage ou un emploi, disponible dès maintenant, à Montpellier et dans les environs. Un sujet que j'ai envie de creuser : l'IA dans les outils de production.</span>
+          <span lang="en" hidden>I want to work as a gameplay, AI or tools programmer in a studio. I'm looking for an internship or a job, available now, in or around Montpellier. One thing I want to dig into: AI in production tooling.</span>
         </p>
       </div>
     </div>
@@ -181,8 +199,8 @@ title: Accueil
         <div class="prop">
           <dt><span lang="fr">Objectif</span><span lang="en" hidden>Goal</span></dt>
           <dd>
-            <span lang="fr">Programmeur gameplay / outils en studio</span>
-            <span lang="en" hidden>Gameplay / tools programmer in a studio</span>
+            <span lang="fr">Programmeur gameplay / IA / outils en studio</span>
+            <span lang="en" hidden>Gameplay / AI / tools programmer in a studio</span>
           </dd>
         </div>
       </dl>

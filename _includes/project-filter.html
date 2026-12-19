@@ -5,7 +5,13 @@
   _data/project_types.yml, tags are sorted alphabetically. The whole block is
   hidden until main.js turns it on, so nothing dead shows without JS.
 {%- endcomment -%}
-{%- capture all_tags -%}{%- for project in site.projects -%}{%- for tag in project.tags -%}{{ tag }}|{%- endfor -%}{%- endfor -%}{%- endcapture -%}
+{%- capture all_tags -%}
+  {%- for project in site.projects -%}
+    {%- unless project.project_type == "lab" -%}
+      {%- for tag in project.tags -%}{{ tag }}|{%- endfor -%}
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
 {%- assign filter_tags = all_tags | split: "|" | uniq | sort_natural -%}
 {%- assign used_types = site.projects | map: "project_type" | uniq -%}
 {%- assign tag_palette = "rose,foam,gold,iris,peach,ok" | split: "," -%}
@@ -26,7 +32,7 @@
       <div class="filter-chips">
         {%- for entry in site.data.project_types -%}
         {%- assign type_key = entry[0] -%}
-        {%- if used_types contains type_key %}
+        {%- if type_key != "lab" and used_types contains type_key %}
         <button type="button" class="filter-chip project-type project-type-{{ entry[1].color }}" data-filter-type="{{ type_key }}" aria-pressed="false">
           <span lang="fr">{{ entry[1].fr }}</span><span lang="en" hidden>{{ entry[1].en }}</span>
         </button>

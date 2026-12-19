@@ -18,6 +18,8 @@ image: "/assets/projects/La Poste/Cover.svg"
 favicon: "/assets/projects/La Poste/Favicon.png"
 video: ""
 video_embed: ""
+captions_fr: ["Prototype du cadenas","Sans dialogue","Avec dialogue","Inspection du module 1","Module 1 texturé","Débogage du halo","Préréglages du halo","Sauvegarde du préréglage"]
+captions_en: ["Padlock prototype","Without dialogue","With dialogue","Module 1 inspection","Textured module 1","Halo debugging","Halo presets","Saving a preset"]
 gallery:
   - "/assets/projects/La Poste/Padlock Proto.png"
   - "/assets/projects/La Poste/Proto Padlock Without Dialogue.mp4"

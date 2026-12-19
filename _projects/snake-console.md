@@ -17,6 +17,8 @@ image: "/assets/projects/covers/snake-console.webp"
 favicon: "/assets/projects/icons/snake-console.png"
 video: ""
 video_embed: ""
+captions_fr: ["Partie","Menus et options"]
+captions_en: ["Gameplay","Menus and settings"]
 gallery:
   - "/assets/projects/Snake Console/Partie.mp4"
   - "/assets/projects/Snake Console/Menus et options.mp4"

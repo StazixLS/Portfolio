@@ -280,7 +280,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const isSvg = (url) => /\.svg([?#]|$)/i.test(url || '');
   const zoomEls = Array.from(
     document.querySelectorAll('.project-hero-media img, .gallery-item, .project-body img, .media-compare img')
-  ).filter((el) => !(el.tagName === 'IMG' && isSvg(el.getAttribute('src'))));
+  ).filter((el) => !el.closest('a[href^="#gallery-"]') &&
+    !(el.tagName === 'IMG' && isSvg(el.getAttribute('src'))));
 
   if (zoomEls.length && typeof HTMLDialogElement === 'function') {
     const LABELS = {
@@ -294,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const describe = (el) => {
       if (el.tagName === 'A') {
-        return { type: el.dataset.type || 'image', src: el.getAttribute('href'), caption: el.dataset.caption || '' };
+        return { type: el.dataset.type || 'image', src: el.getAttribute('href'), caption: (document.documentElement.lang === 'en' && el.dataset.captionEn) || el.dataset.caption || '' };
       }
       const figure = el.closest('figure');
       const figcaption = figure && figure.querySelector('figcaption');
@@ -442,6 +443,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('[data-placeholder-' + lang + ']').forEach(function (el) {
       el.placeholder = el.getAttribute('data-placeholder-' + lang);
+    });
+
+    document.querySelectorAll('img[data-src-en]').forEach(function (img) {
+      if (!img.dataset.srcFr) img.dataset.srcFr = img.getAttribute('src');
+      const src = lang === 'en' ? img.dataset.srcEn : img.dataset.srcFr;
+      if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+      const link = img.closest('.gallery-item');
+      if (link) link.setAttribute('href', src);
     });
 
     document.querySelectorAll('.lang-btn').forEach(function (btn) {

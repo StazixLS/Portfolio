@@ -18,6 +18,8 @@ image: "/assets/projects/covers/black-market.webp"
 favicon: "/assets/projects/icons/black-market-chest.png"
 video: ""
 video_embed: ""
+captions_fr: ["Panier et quantités","Filtre par catégorie","Panier complet"]
+captions_en: ["Cart quantities","Category filter","Full cart"]
 gallery:
   - "/assets/projects/Black Market/Panier et quantités.mp4"
   - "/assets/projects/Black Market/Filtre par catégorie.mp4"

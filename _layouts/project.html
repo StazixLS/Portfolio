@@ -11,8 +11,8 @@ layout: default
 
   {% unless page.locked %}
   {% if page.image and page.image != "" %}
-  <div class="project-hero-media" style="view-transition-name: card-media-{{ vt_slug }};">
-    <img src="{{ page.image | relative_url }}" alt="{{ page.title_fr }}">
+  <div class="project-hero-media{% if page.project_type == 'lab' or page.full_cover %} hero-full{% endif %}" style="view-transition-name: card-media-{{ vt_slug }};">
+    <img src="{{ page.image | relative_url }}"{% if page.image_en %} data-src-en="{{ page.image_en | relative_url }}"{% endif %} alt="{{ page.title_fr }}">
   </div>
   {% elsif page.video and page.video != "" %}
   <div class="project-hero-media" style="view-transition-name: card-media-{{ vt_slug }};">
@@ -86,15 +86,19 @@ layout: default
       <span lang="en" hidden>Media</span>
       <span class="media-count">{{ page.gallery.size }}</span>
     </h2>
-    <div class="project-gallery">
+    <div class="project-gallery{% if page.portrait_gallery %} portrait-gallery{% endif %}">
       {% for item in page.gallery %}
       {% assign file = item | split: "/" | last %}
       {% assign caption = file | replace: ".mp4", "" | replace: ".webm", "" | replace: ".mov", "" | replace: ".png", "" | replace: ".jpg", "" | replace: ".jpeg", "" | replace: ".gif", "" | replace: ".webp", "" %}
+      {% assign media_index = forloop.index0 %}
+      {% assign image_en = page.gallery_en[media_index] %}
+      {% assign caption_fr = page.captions_fr[media_index] | default: caption %}
+      {% assign caption_en = page.captions_en[media_index] | default: caption %}
       {% if item contains ".mp4" or item contains ".webm" or item contains ".mov" %}
       {% assign poster = item | replace: ".mp4", ".poster.jpg" | replace: ".webm", ".poster.jpg" | replace: ".mov", ".poster.jpg" %}
       {% assign has_poster = false %}
       {% for f in site.static_files %}{% if f.path == poster %}{% assign has_poster = true %}{% endif %}{% endfor %}
-      <a id="gallery-{{ forloop.index }}" class="gallery-item" href="{{ item | relative_url }}" data-type="video" data-caption="{{ caption }}">
+      <a id="gallery-{{ forloop.index }}" class="gallery-item" href="{{ item | relative_url }}" data-type="video" data-caption="{{ caption_fr | escape }}" data-caption-en="{{ caption_en | escape }}">
         <span class="gallery-thumb">
           {% if has_poster %}
           <video src="{{ item | relative_url }}" poster="{{ poster | relative_url }}" muted loop playsinline preload="none" tabindex="-1"></video>
@@ -103,12 +107,12 @@ layout: default
           {% endif %}
           <span class="play-badge" aria-hidden="true"></span>
         </span>
-        <span class="gallery-caption">{{ caption }}</span>
+        <span class="gallery-caption"><span lang="fr">{{ caption_fr }}</span><span lang="en" hidden>{{ caption_en }}</span></span>
       </a>
       {% else %}
-      <a id="gallery-{{ forloop.index }}" class="gallery-item" href="{{ item | relative_url }}" data-type="image" data-caption="{{ caption }}">
-        <span class="gallery-thumb"><img src="{{ item | relative_url }}" alt="" loading="lazy"></span>
-        <span class="gallery-caption">{{ caption }}</span>
+      <a id="gallery-{{ forloop.index }}" class="gallery-item" href="{{ item | relative_url }}" data-type="image" data-caption="{{ caption_fr | escape }}" data-caption-en="{{ caption_en | escape }}">
+        <span class="gallery-thumb"><img src="{{ item | relative_url }}" {% if image_en %}data-src-en="{{ image_en | relative_url }}" {% endif %}alt="" loading="lazy"></span>
+        <span class="gallery-caption"><span lang="fr">{{ caption_fr }}</span><span lang="en" hidden>{{ caption_en }}</span></span>
       </a>
       {% endif %}
       {% endfor %}
@@ -117,9 +121,5 @@ layout: default
   {% endif %}
   {% endif %}
 
-  <a href="{{ '/' | relative_url }}#project-{{ vt_slug }}" class="back-btn back-btn-bottom">
-    <span aria-hidden="true">←</span>
-    <span lang="fr">Tous les projets</span>
-    <span lang="en" hidden>All projects</span>
-  </a>
+  {% include project-navigation.html %}
 </article>
