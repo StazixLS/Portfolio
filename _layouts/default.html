@@ -56,8 +56,18 @@
   {% assign share_image = site.avatar %}
   {% if page.layout == "project" %}
     {% if page.summary_fr and page.summary_fr != "" and page.locked != true %}{% assign doc_desc = page.summary_fr %}{% endif %}
-    {% comment %} Link previews use the project's icon (favicon, or else its initials icon), not its banner. {% endcomment %}
     {% if favicon_valid %}{% assign share_image = icon_url %}{% endif %}
+    {% assign banner = "/assets/share/" | append: page.slug | append: ".jpg" %}
+    {% for f in site.static_files %}
+      {% if f.path == banner %}
+        {% assign share_image = banner | absolute_url %}
+        {% assign wide_share = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% elsif page.url == "/" %}
+    {% assign share_image = "/assets/share/portfolio.jpg" | absolute_url %}
+    {% assign wide_share = true %}
   {% endif %}
   <meta name="description" content="{{ doc_desc | escape }}">
   <meta property="og:type" content="website">
@@ -65,8 +75,18 @@
   <meta property="og:title" content="{{ doc_title | escape }}">
   <meta property="og:description" content="{{ doc_desc | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
-  {% if share_image and share_image != "" %}<meta property="og:image" content="{{ share_image | replace: ' ', '%20' }}">{% endif %}
-  <meta name="twitter:card" content="summary">
+  {% if share_image and share_image != "" %}
+  <meta property="og:image" content="{{ share_image | replace: ' ', '%20' | escape }}">
+  <meta property="og:image:alt" content="{{ doc_title | escape }}">
+  {% if wide_share %}
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  {% endif %}
+  <meta name="twitter:card" content="{% if wide_share %}summary_large_image{% else %}summary{% endif %}">
+  <meta name="twitter:image" content="{{ share_image | replace: ' ', '%20' | escape }}">
+  <meta name="twitter:image:alt" content="{{ doc_title | escape }}">
+  {% endif %}
   {% if icon_url and icon_url != "" %}
   <link rel="icon" id="js-favicon" href="{{ icon_url }}">
   {% if icon_shape != "none" %}

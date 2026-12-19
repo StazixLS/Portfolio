@@ -14,6 +14,7 @@ role_en: "Accounts: saving, validation, login and logout"
 tags: ["C#", "WPF", "MVVM"]
 link: ""
 image: "/assets/projects/covers/minecraft-launcher-wpf.webp"
+favicon: "/assets/projects/icons/minecraft-launcher-wpf.png"
 video: ""
 video_embed: ""
 gallery:

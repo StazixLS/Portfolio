@@ -14,6 +14,7 @@ role_en: ""
 tags: ["C++"]
 link: ""
 image: "/assets/projects/covers/snake-console.webp"
+favicon: "/assets/projects/icons/snake-console.png"
 video: ""
 video_embed: ""
 gallery:

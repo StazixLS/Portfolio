@@ -14,6 +14,7 @@ role_en: "AI dev"
 tags: ["Unreal Engine 5", "C++"]
 link: ""
 image: "/assets/projects/covers/projet-secret.webp"
+favicon: "/assets/projects/icons/projet-secret.png"
 video: ""
 video_embed: ""
 gallery: []
