@@ -15,7 +15,7 @@ initials: "BM"
 tags: ["C#", "WPF", "XAML"]
 link: ""
 image: "/assets/projects/covers/black-market.webp"
-favicon: "/assets/projects/icons/black-market.png"
+favicon: "/assets/projects/icons/black-market-chest.png"
 video: ""
 video_embed: ""
 gallery:
